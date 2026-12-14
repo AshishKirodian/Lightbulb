@@ -1,7 +1,7 @@
 {
   "name": "lightbulb",
   "displayName": "Lightbulb",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Turns dense agent answers into plain-English, visual explanations that never lose a critical detail, teach the concept behind them, and learn from your feedback.",
   "author": {
     "name": "AshishKirodian",
@@ -9,6 +9,12 @@
   },
   "homepage": "https://github.com/AshishKirodian/Lightbulb",
   "repository": "https://github.com/AshishKirodian/Lightbulb",
-  "keywords": ["explain", "diagrams", "learning", "developer-experience", "feedback"],
+  "keywords": [
+    "explain",
+    "diagrams",
+    "learning",
+    "developer-experience",
+    "feedback"
+  ],
   "icon": "./assets/icon.png"
 }

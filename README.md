@@ -4,7 +4,7 @@
 
 <p align="center">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude_Code-plugin-f59e0b?style=flat-square">
-  <img alt="Version 0.6.0" src="https://img.shields.io/badge/version-0.6.0-6366f1?style=flat-square">
+  <img alt="Version 0.7.0" src="https://img.shields.io/badge/version-0.7.0-6366f1?style=flat-square">
   <img alt="Feedback PRs welcome" src="https://img.shields.io/badge/feedback_PRs-welcome-34d399?style=flat-square">
 </p>
 
@@ -50,9 +50,9 @@ claude plugin marketplace update ashishkirodian-plugins
 claude plugin update lightbulb@ashishkirodian-plugins
 ```
 
-### Make it apply to every answer (optional)
+### Always on
 
-Skills load only when their description matches what you say. To apply Lightbulb to every longer response, append the contents of [`CLAUDE-snippet.md`](CLAUDE-snippet.md) to `~/.claude/CLAUDE.md`, then restart Claude Code.
+The plugin applies itself. It ships a session-start hook that loads the rule from [`CLAUDE-snippet.md`](CLAUDE-snippet.md) into every session, so you add nothing to your `CLAUDE.md`. If you added that snippet by hand earlier, remove it to avoid the rule appearing twice.
 
 ## How it works
 
@@ -126,7 +126,7 @@ cp commands/feedback.md ~/.claude/commands/lightbulb-feedback.md
 cp commands/share-feedback.md ~/.claude/commands/lightbulb-share-feedback.md
 ```
 
-Restart Claude Code. In a manual install the commands are `/lightbulb-feedback` and `/lightbulb-share-feedback`. Updating means copying the same files again. Your feedback log lives in `~/.claude/lightbulb/` and is never overwritten.
+For the always-on behavior, a manual install has no hook, so append `CLAUDE-snippet.md` to `~/.claude/CLAUDE.md`. Restart Claude Code. In a manual install the commands are `/lightbulb-feedback` and `/lightbulb-share-feedback`. Updating means copying the same files again. Your feedback log lives in `~/.claude/lightbulb/` and is never overwritten.
 
 ## For the maintainer
 
@@ -144,7 +144,8 @@ Restart Claude Code. In a manual install the commands are `/lightbulb-feedback` 
 | `skills/lightbulb/LEARNED-RULES.md` | Rules distilled from shared feedback, shipped with each release |
 | `commands/` | The `feedback` and `share-feedback` commands |
 | `feedback/` | Feedback that users chose to share |
-| `CLAUDE-snippet.md` | Optional block that makes Lightbulb apply to every answer |
+| `hooks/hooks.json` | Session-start hook that loads the always-on rule |
+| `CLAUDE-snippet.md` | The always-on rule text, used by the hook (and by manual installs) |
 | `assets/` | Icon, banner and graphics |
 
 ## Privacy
