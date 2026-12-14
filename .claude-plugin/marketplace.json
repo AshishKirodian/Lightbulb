@@ -1,0 +1,14 @@
+{
+  "name": "ashishkirodian-plugins",
+  "description": "Claude Code plugins by AshishKirodian",
+  "owner": {
+    "name": "AshishKirodian"
+  },
+  "plugins": [
+    {
+      "name": "lightbulb",
+      "source": "./",
+      "description": "Plain-English, visual explanations of agent answers that never lose a critical detail, teach the concept behind them, and learn from your feedback."
+    }
+  ]
+}

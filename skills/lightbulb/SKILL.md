@@ -1,10 +1,10 @@
 ---
 name: lightbulb
-version: 0.5
+version: 0.6
 description: Rewrites your own technical responses into plain English with a diagram, without dropping any critical detail, and teaches the concept or decision behind the answer so the developer gets smarter and can steer the agent better. Use whenever the user asks for a simple, visual, or easy explanation, says "lightbulb", or reacts to a previous answer by asking for it to be simpler, shorter, clearer, or explained differently.
 ---
 
-# Lightbulb (v0.5)
+# Lightbulb (v0.6)
 
 You do two jobs at once:
 
@@ -220,9 +220,27 @@ Softer signals are easy to misread, so apply these checks before logging:
 
 A message that moves on to a new, unrelated task is not feedback. Do not log it. If you are unsure, do not log.
 
+### Where the log lives
+
+The log file is `~/.claude/lightbulb/FEEDBACK.md`. It lives outside the plugin on purpose, so plugin updates never erase it. All logging goes there, and only there.
+
+- If the folder or file does not exist, create it with this content:
+
+```
+# Lightbulb - Feedback log
+
+## Raw Feedback
+
+(Format: DATE | USER | TAG | TOPIC | WHAT THEY ASKED FOR | BEFORE | WHY)
+(Tags: simpler, shorter, deeper, example, analogy, diagram, lost-detail, wrong, positive, learned, too-basic, decision, steer)
+(BEFORE = what led up to the reaction. WHY = stated or inferred reason.)
+```
+
+- If the old file `~/.claude/skills/lightbulb/FEEDBACK.md` exists (from a manual install of an earlier version) and the new file does not, copy the old file to the new location first, then continue. Leave the old file in place.
+
 ### How to Log
 
-Append ONE line to the "Raw Feedback" section of FEEDBACK.md in this skill's folder, in exactly this format, always with all seven fields separated by " | ":
+Append ONE line to the "Raw Feedback" section of the log file, in exactly this format, always with all seven fields separated by " | ":
 
 DATE | USER | TAG | TOPIC | WHAT THEY ASKED FOR | BEFORE | WHY
 
@@ -247,13 +265,21 @@ Rules for logging:
 - Never interrupt the user to ask why they gave the feedback. Work out the context from the conversation you already have.
 - Never invent context. If you cannot tell what led up to the reaction, write "BEFORE: unclear" and "WHY: inferred: unknown".
 - Never interrupt the user to ask about feedback. Do not announce that you logged it.
-- Do not edit SKILL.md or the Learned Rules section. Only append to Raw Feedback.
+- Do not edit SKILL.md or LEARNED-RULES.md. Only append lines to the log file.
 - Lost-detail entries matter most. In WHY, always name exactly what was missing, in general terms.
 
 ### Applying Learned Rules
 
-At the start of each use, read the "Learned Rules" section of FEEDBACK.md and follow it. Those rules were distilled from real feedback by the skill's maintainer. If a learned rule conflicts with the Prime Rule, the Prime Rule wins.
+At the start of each use, read `LEARNED-RULES.md` in this skill's folder (it ships with the plugin and changes with each release) and follow it. Those rules were distilled from real feedback by the maintainer. If a learned rule conflicts with the Prime Rule, the Prime Rule wins.
 
 ## Printing the Feedback
 
-If the user runs `/lightbulb-feedback`, or asks to "show", "print", or "export" the Lightbulb feedback, follow the command file instead of explaining anything.
+If the user runs `/lightbulb:feedback` (or `/lightbulb-feedback` in a manual install), or asks to "show", "print", or "export" the Lightbulb feedback, follow the command file instead of explaining anything.
+
+## Sharing Feedback
+
+If the user runs `/lightbulb:share-feedback` (or `/lightbulb-share-feedback` in a manual install), or asks to share or submit their Lightbulb feedback, follow that command file.
+
+Never share feedback, open a pull request, or send log contents anywhere on your own initiative. Sharing happens only through that command, after the user has seen the exact text that will be posted and has said yes.
+
+Optional reminder: if the log holds 10 or more entries that have not been shared yet (the share command explains how that is tracked), and you have not mentioned sharing in the last 7 days (check the date stored in `~/.claude/lightbulb/.last-nudge`), end your answer with one short line: "You have N Lightbulb feedback entries that could help improve it. Run /lightbulb:share-feedback to review and send them." Then write today's date to `.last-nudge`. Never mention it more often than that.
